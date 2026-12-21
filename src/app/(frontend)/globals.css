@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory: #f5f1e8;
+  --color-linen: #d8cdbe;
+  --color-walnut: #6b4d3a;
+  --color-olive: #747b63;
+  /* Darker olive for small text — meets WCAG AA on ivory and white. */
+  --color-olive-ink: #5e6450;
+  --color-charcoal: #20211e;
+  --color-paper: #fcfbf8;
+  --color-muted: #55564f;
+  --color-rule: #e3dbcf;
+
+  --font-serif: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 2px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-linen);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-walnut);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[0.72rem] font-medium tracking-[0.16em] uppercase text-muted;
+  }
+  .prose-studio {
+    @apply text-[1.0625rem] leading-[1.7] text-charcoal;
+  }
+  .prose-studio p {
+    @apply mb-5 max-w-[65ch];
+  }
+  .prose-studio h2 {
+    @apply mt-10 mb-3 text-3xl;
+  }
+  .prose-studio h3 {
+    @apply mt-8 mb-2 text-2xl;
+  }
+  .prose-studio ul,
+  .prose-studio ol {
+    @apply mb-5 max-w-[65ch] pl-5;
+  }
+  .prose-studio ul {
+    @apply list-disc;
+  }
+  .prose-studio ol {
+    @apply list-decimal;
+  }
+  .prose-studio li {
+    @apply mb-1.5;
+  }
+  .prose-studio a {
+    @apply underline decoration-walnut/50 underline-offset-4 hover:decoration-walnut;
+  }
+
+  /* Accessible before/after slider: a native range input drives the reveal. */
+  .ba-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  .ba-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 44px;
+    height: 100vh;
+    background: transparent;
+  }
+  .ba-range::-moz-range-thumb {
+    width: 44px;
+    height: 100vh;
+    background: transparent;
+    border: 0;
+  }
+  .ba-range:focus-visible {
+    outline: none;
+  }
+  .ba-range:focus-visible + .ba-handle .ba-knob {
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+}

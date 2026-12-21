@@ -67,8 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    'quote-requests': QuoteRequest;
+    'quote-photos': QuotePhoto;
+    pieces: Piece;
+    projects: Project;
+    services: Service;
+    testimonials: Testimonial;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +82,35 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
+    'quote-photos': QuotePhotosSelect<false> | QuotePhotosSelect<true>;
+    pieces: PiecesSelect<false> | PiecesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    homepage: Homepage;
+    'page-text': PageText;
+    'site-settings': SiteSetting;
+    'seo-settings': SeoSetting;
+  };
+  globalsSelect: {
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'page-text': PageTextSelect<false> | PageTextSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'seo-settings': SeoSettingsSelect<false> | SeoSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,11 +140,458 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Everything people send through the website forms. Newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests".
+ */
+export interface QuoteRequest {
+  id: number;
+  status?: ('new' | 'replied' | 'estimate-sent' | 'booked' | 'closed') | null;
+  /**
+   * Only you can see this.
+   */
+  internalNotes?: string | null;
+  inquiryType?: ('quote' | 'trade' | 'piece' | 'contact') | null;
+  name: string;
+  businessName?: string | null;
+  email: string;
+  phone?: string | null;
+  preferredContact?: ('email' | 'phone' | 'text') | null;
+  furnitureType?:
+    | (
+        | 'dresser'
+        | 'nightstand'
+        | 'sideboard'
+        | 'dining-table'
+        | 'side-table'
+        | 'desk'
+        | 'chair'
+        | 'bench'
+        | 'cabinet'
+        | 'bookcase'
+        | 'bed'
+        | 'mirror'
+        | 'other'
+      )
+    | null;
+  serviceRequested?: string | null;
+  workWanted?: string | null;
+  dimensions?: string | null;
+  message?: string | null;
+  pickupDelivery?: ('dropoff' | 'pickup' | 'unsure') | null;
+  budget?: string | null;
+  referralSource?:
+    ('marketplace' | 'instagram' | 'facebook' | 'google' | 'trade-referral' | 'word-of-mouth' | 'qr' | 'other') | null;
+  photos?: (number | QuotePhoto)[] | null;
+  piece?: (number | null) | Piece;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Photos sent with quote requests. Private — not shown on the website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-photos".
+ */
+export interface QuotePhoto {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Restored furniture you are selling (or have sold). Sold pieces stay on the site as part of your portfolio.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pieces".
+ */
+export interface Piece {
+  id: number;
+  /**
+   * e.g. "1960s Walnut Six-Drawer Dresser"
+   */
+  title: string;
+  /**
+   * Sold pieces stay on the website marked SOLD, so they still show off your work.
+   */
+  status: 'available' | 'reserved' | 'sold';
+  featured?: boolean | null;
+  /**
+   * Filled in automatically from the title. Only change it if you know why — changing it breaks old links.
+   */
+  slug?: string | null;
+  /**
+   * Sample content. Delete it before launch.
+   */
+  isDemo?: boolean | null;
+  /**
+   * Shown under the photo on the inventory page. One or two sentences.
+   */
+  shortDescription?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  furnitureType?:
+    | (
+        | 'dresser'
+        | 'nightstand'
+        | 'sideboard'
+        | 'dining-table'
+        | 'side-table'
+        | 'desk'
+        | 'chair'
+        | 'bench'
+        | 'cabinet'
+        | 'bookcase'
+        | 'bed'
+        | 'mirror'
+        | 'other'
+      )
+    | null;
+  /**
+   * e.g. "Walnut veneer, solid oak, brass pulls"
+   */
+  materials?: string | null;
+  /**
+   * Leave blank if you have not measured yet.
+   */
+  dimensions?: {
+    width?: number | null;
+    depth?: number | null;
+    height?: number | null;
+    unit?: ('in' | 'cm') | null;
+  };
+  /**
+   * The photo shown first. A straight-on, well-lit photo works best.
+   */
+  featuredImage: number | Media;
+  /**
+   * Details, drawers, hardware, the back, close-ups of the finish.
+   */
+  gallery?: (number | Media)[] | null;
+  /**
+   * If you have a photo from before you restored it, add it here.
+   */
+  beforeImage?: (number | null) | Media;
+  /**
+   * What you did and its current condition — honest notes build trust (e.g. "minor wear on the left leg, kept for character").
+   */
+  restorationNotes?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  dateCompleted?: string | null;
+  /**
+   * Numbers only, e.g. 650
+   */
+  price?: number | null;
+  hidePrice?: boolean | null;
+  /**
+   * Leave blank to use the default text from Site Settings.
+   */
+  pickupDeliveryInformation?: string | null;
+  /**
+   * Optional. Paste the link to this piece on Marketplace.
+   */
+  marketplaceUrl?: string | null;
+  instagramUrl?: string | null;
+  /**
+   * Optional. Leave blank and the website writes these for you from the title and description.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters. The business name is added automatically.
+     */
+    metaTitle?: string | null;
+    /**
+     * One or two natural sentences, about 150 characters.
+     */
+    metaDescription?: string | null;
+    /**
+     * Optional. The main photo is used if this is empty.
+     */
+    socialImage?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Photos used on the public website. Customer quote photos are kept separately and privately.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * A short description for people using screen readers and for Google, e.g. "Walnut dresser after refinishing, front view".
+   */
+  alt: string;
+  blurDataURL?: string | null;
+  /**
+   * Ticked for sample photos created by the demo content. Safe to delete.
+   */
+  isPlaceholder?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    medium?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    og?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Your portfolio. Each project shows a transformation — before photos, after photos and the story.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects".
+ */
+export interface Project {
+  id: number;
+  /**
+   * e.g. "Mid-century dresser, refinished in natural walnut"
+   */
+  title: string;
+  featured?: boolean | null;
+  /**
+   * Filled in automatically from the title. Only change it if you know why — changing it breaks old links.
+   */
+  slug?: string | null;
+  /**
+   * Sample content. Delete it before launch.
+   */
+  isDemo?: boolean | null;
+  /**
+   * The first before photo is paired with the first after photo in the slider. Try to shoot both from the same angle.
+   */
+  beforeImages?: (number | Media)[] | null;
+  afterImages: (number | Media)[];
+  gallery?: (number | Media)[] | null;
+  /**
+   * One or two sentences shown on the portfolio page.
+   */
+  summary?: string | null;
+  /**
+   * What it looked like, what you did and why. Write it like you would tell a friend.
+   */
+  story?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  furnitureType?:
+    | (
+        | 'dresser'
+        | 'nightstand'
+        | 'sideboard'
+        | 'dining-table'
+        | 'side-table'
+        | 'desk'
+        | 'chair'
+        | 'bench'
+        | 'cabinet'
+        | 'bookcase'
+        | 'bed'
+        | 'mirror'
+        | 'other'
+      )
+    | null;
+  materials?: string | null;
+  /**
+   * One item per line, e.g.
+   * Stripped the old finish
+   * Repaired loose joints
+   * New brass pulls
+   */
+  workPerformed?: string | null;
+  finish?: string | null;
+  completionDate?: string | null;
+  /**
+   * Optional. Link it to the matching piece so visitors can find it.
+   */
+  relatedPiece?: (number | null) | Piece;
+  /**
+   * Optional. Leave blank and the website writes these for you from the title and description.
+   */
+  seo?: {
+    /**
+     * About 50–60 characters. The business name is added automatically.
+     */
+    metaTitle?: string | null;
+    /**
+     * One or two natural sentences, about 150 characters.
+     */
+    metaDescription?: string | null;
+    /**
+     * Optional. The main photo is used if this is empty.
+     */
+    socialImage?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * The work you take on. Only services with "Show on website" ticked appear publicly.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  name: string;
+  /**
+   * Leave unticked for anything you do not want to promise yet.
+   */
+  showOnWebsite?: boolean | null;
+  /**
+   * Lower numbers show first.
+   */
+  order?: number | null;
+  /**
+   * Two or three plain sentences.
+   */
+  summary: string;
+  /**
+   * One item per line.
+   */
+  details?: string | null;
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Real quotes from real customers, used only with their permission. Nothing appears until you tick "Show on website".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  quote: string;
+  /**
+   * e.g. "Sarah K." or "Sarah, Highland Park"
+   */
+  name: string;
+  /**
+   * e.g. "Dresser refinishing"
+   */
+  context?: string | null;
+  project?: (number | null) | Project;
+  permissionConfirmed?: boolean | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * People who can log in and edit the website.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  name?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +614,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +634,44 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'quote-requests';
+        value: number | QuoteRequest;
+      } | null)
+    | ({
+        relationTo: 'quote-photos';
+        value: number | QuotePhoto;
+      } | null)
+    | ({
+        relationTo: 'pieces';
+        value: number | Piece;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +681,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +704,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,9 +712,244 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests_select".
+ */
+export interface QuoteRequestsSelect<T extends boolean = true> {
+  status?: T;
+  internalNotes?: T;
+  inquiryType?: T;
+  name?: T;
+  businessName?: T;
+  email?: T;
+  phone?: T;
+  preferredContact?: T;
+  furnitureType?: T;
+  serviceRequested?: T;
+  workWanted?: T;
+  dimensions?: T;
+  message?: T;
+  pickupDelivery?: T;
+  budget?: T;
+  referralSource?: T;
+  photos?: T;
+  piece?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-photos_select".
+ */
+export interface QuotePhotosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pieces_select".
+ */
+export interface PiecesSelect<T extends boolean = true> {
+  title?: T;
+  status?: T;
+  featured?: T;
+  slug?: T;
+  isDemo?: T;
+  shortDescription?: T;
+  description?: T;
+  furnitureType?: T;
+  materials?: T;
+  dimensions?:
+    | T
+    | {
+        width?: T;
+        depth?: T;
+        height?: T;
+        unit?: T;
+      };
+  featuredImage?: T;
+  gallery?: T;
+  beforeImage?: T;
+  restorationNotes?: T;
+  dateCompleted?: T;
+  price?: T;
+  hidePrice?: T;
+  pickupDeliveryInformation?: T;
+  marketplaceUrl?: T;
+  instagramUrl?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        socialImage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  featured?: T;
+  slug?: T;
+  isDemo?: T;
+  beforeImages?: T;
+  afterImages?: T;
+  gallery?: T;
+  summary?: T;
+  story?: T;
+  furnitureType?: T;
+  materials?: T;
+  workPerformed?: T;
+  finish?: T;
+  completionDate?: T;
+  relatedPiece?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        socialImage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  name?: T;
+  showOnWebsite?: T;
+  order?: T;
+  summary?: T;
+  details?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  quote?: T;
+  name?: T;
+  context?: T;
+  project?: T;
+  permissionConfirmed?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  blurDataURL?: T;
+  isPlaceholder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        medium?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -258,24 +967,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +1007,355 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Words and photos on the homepage. Projects and pieces appear automatically when you tick "Show on the homepage".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  heroHeadline?: string | null;
+  heroText?: string | null;
+  /**
+   * Your best finished piece. Wide (landscape) photos work best.
+   */
+  heroImage?: (number | null) | Media;
+  heroPrimaryLabel?: string | null;
+  heroSecondaryLabel?: string | null;
+  /**
+   * Pick the project with your most striking transformation. If empty, the newest featured project is used.
+   */
+  featuredProject?: (number | null) | Project;
+  restoreHeading?: string | null;
+  restoreText?: string | null;
+  restoreImage?: (number | null) | Media;
+  shopHeading?: string | null;
+  shopText?: string | null;
+  shopImage?: (number | null) | Media;
+  process?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tradeHeading?: string | null;
+  tradeText?: string | null;
+  aboutHeading?: string | null;
+  aboutText?: string | null;
+  aboutImage?: (number | null) | Media;
+  finalHeading?: string | null;
+  finalText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Headings and text for the Restoration, Trade, About, Contact and Quote pages.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-text".
+ */
+export interface PageText {
+  id: number;
+  restorationHeading?: string | null;
+  restorationIntro?: string | null;
+  restorationNote?: string | null;
+  restorationImage?: (number | null) | Media;
+  tradeHeading?: string | null;
+  tradeIntro?: string | null;
+  tradeBody?: string | null;
+  tradeAudiences?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  aboutHeading?: string | null;
+  aboutIntro?: string | null;
+  /**
+   * In your own words: how you started, what you love about old furniture, how you work.
+   */
+  aboutBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  aboutImage?: (number | null) | Media;
+  contactHeading?: string | null;
+  contactIntro?: string | null;
+  quoteHeading?: string | null;
+  quoteIntro?: string | null;
+  /**
+   * Leave empty to use the built-in plain-English privacy note.
+   */
+  privacyBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Your business name, contact details and links. Changes appear across the whole website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  /**
+   * Shown in the header, footer, page titles and Google results.
+   */
+  businessName: string;
+  tagline?: string | null;
+  /**
+   * Leave empty to show the business name in type. A wide logo on a transparent background works best.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * Your final domain, e.g. https://www.yourstudio.com — used for Google and the QR code.
+   */
+  siteUrl?: string | null;
+  footerCopy?: string | null;
+  /**
+   * Shown on the About page only if filled in.
+   */
+  ownerName?: string | null;
+  email?: string | null;
+  /**
+   * Leave empty to hide. e.g. (651) 555-0123
+   */
+  phone?: string | null;
+  textingWelcome?: boolean | null;
+  /**
+   * e.g. "within two business days". Only shown if filled in.
+   */
+  responseTime?: string | null;
+  /**
+   * Short text like "By appointment" shown on the contact page.
+   */
+  hoursNote?: string | null;
+  /**
+   * Only add these if you keep regular hours. Leave empty for "by appointment".
+   */
+  hours?:
+    | {
+        day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+        opens: string;
+        closes: string;
+        id?: string | null;
+      }[]
+    | null;
+  city: string;
+  state: string;
+  regionName?: string | null;
+  /**
+   * Places you genuinely work in. Keep it honest and short — a handful is plenty.
+   */
+  serviceAreas?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  pickupDeliveryInfo?: string | null;
+  /**
+   * Leave OFF if you work from home or customers do not visit. Only the city and state are shown when off.
+   */
+  showAddress?: boolean | null;
+  address?: {
+    street?: string | null;
+    postalCode?: string | null;
+  };
+  instagramUrl?: string | null;
+  facebookUrl?: string | null;
+  marketplaceProfileUrl?: string | null;
+  /**
+   * Your Google Maps / review link, once your profile exists.
+   */
+  googleBusinessUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * How your site appears in Google and when shared on Facebook or Instagram. The defaults are fine to start.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-settings".
+ */
+export interface SeoSetting {
+  id: number;
+  /**
+   * The business name is added to the end automatically.
+   */
+  homeTitle?: string | null;
+  homeDescription?: string | null;
+  /**
+   * Shown when a page without its own photo is shared. 1200 × 630 is ideal.
+   */
+  defaultSocialImage?: (number | null) | Media;
+  /**
+   * Only the code from the HTML-tag method (the part inside content="…"). See LOCAL_SEO_SETUP.md.
+   */
+  googleVerification?: string | null;
+  /**
+   * Use only while the site is unfinished. Remember to turn it off at launch.
+   */
+  noIndex?: boolean | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  heroHeadline?: T;
+  heroText?: T;
+  heroImage?: T;
+  heroPrimaryLabel?: T;
+  heroSecondaryLabel?: T;
+  featuredProject?: T;
+  restoreHeading?: T;
+  restoreText?: T;
+  restoreImage?: T;
+  shopHeading?: T;
+  shopText?: T;
+  shopImage?: T;
+  process?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  tradeHeading?: T;
+  tradeText?: T;
+  aboutHeading?: T;
+  aboutText?: T;
+  aboutImage?: T;
+  finalHeading?: T;
+  finalText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-text_select".
+ */
+export interface PageTextSelect<T extends boolean = true> {
+  restorationHeading?: T;
+  restorationIntro?: T;
+  restorationNote?: T;
+  restorationImage?: T;
+  tradeHeading?: T;
+  tradeIntro?: T;
+  tradeBody?: T;
+  tradeAudiences?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  aboutHeading?: T;
+  aboutIntro?: T;
+  aboutBody?: T;
+  aboutImage?: T;
+  contactHeading?: T;
+  contactIntro?: T;
+  quoteHeading?: T;
+  quoteIntro?: T;
+  privacyBody?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  businessName?: T;
+  tagline?: T;
+  logo?: T;
+  siteUrl?: T;
+  footerCopy?: T;
+  ownerName?: T;
+  email?: T;
+  phone?: T;
+  textingWelcome?: T;
+  responseTime?: T;
+  hoursNote?: T;
+  hours?:
+    | T
+    | {
+        day?: T;
+        opens?: T;
+        closes?: T;
+        id?: T;
+      };
+  city?: T;
+  state?: T;
+  regionName?: T;
+  serviceAreas?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  pickupDeliveryInfo?: T;
+  showAddress?: T;
+  address?:
+    | T
+    | {
+        street?: T;
+        postalCode?: T;
+      };
+  instagramUrl?: T;
+  facebookUrl?: T;
+  marketplaceProfileUrl?: T;
+  googleBusinessUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-settings_select".
+ */
+export interface SeoSettingsSelect<T extends boolean = true> {
+  homeTitle?: T;
+  homeDescription?: T;
+  defaultSocialImage?: T;
+  googleVerification?: T;
+  noIndex?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

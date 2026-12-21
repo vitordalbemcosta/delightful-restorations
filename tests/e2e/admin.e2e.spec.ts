@@ -1,41 +1,23 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { login } from '../helpers/login'
-import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
+import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-test.describe('Admin Panel', () => {
-  let page: Page
+test.describe('Admin', () => {
+  test.skip(({ isMobile }) => isMobile, 'run once, on desktop')
+  test.beforeAll(async () => seedTestUser())
+  test.afterAll(async () => cleanupTestUser())
 
-  test.beforeAll(async ({ browser }, testInfo) => {
-    await seedTestUser()
-
-    const context = await browser.newContext()
-    page = await context.newPage()
-
-    await login({ page, user: testUser })
-  })
-
-  test.afterAll(async () => {
-    await cleanupTestUser()
-  })
-
-  test('can navigate to dashboard', async () => {
-    await page.goto('http://localhost:3000/admin')
-    await expect(page).toHaveURL('http://localhost:3000/admin')
-    const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
-    await expect(dashboardArtifact).toBeVisible()
-  })
-
-  test('can navigate to list view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/admin/collections/users')
-    const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
-    await expect(listViewArtifact).toBeVisible()
-  })
-
-  test('can navigate to edit view', async () => {
-    await page.goto('http://localhost:3000/admin/collections/users/create')
-    await expect(page).toHaveURL(/\/admin\/collections\/users\/[a-zA-Z0-9-_]+/)
-    const editViewArtifact = page.locator('input[name="email"]')
-    await expect(editViewArtifact).toBeVisible()
+  test('login page is available and an admin can sign in and reach the key screens', async ({
+    page,
+    baseURL,
+  }) => {
+    await login({ page, user: testUser, serverURL: baseURL })
+    await expect(page.getByText('Welcome back')).toBeVisible()
+    await page.goto('/admin/collections/pieces/create')
+    await expect(page.getByText('Is this piece available, reserved or sold?')).toBeVisible()
+    await page.goto('/admin/collections/quote-requests')
+    await expect(page.locator('h1', { hasText: /Quote requests/ })).toBeVisible()
+    await page.goto('/admin/globals/site-settings')
+    await expect(page.getByText('Business name').first()).toBeVisible()
   })
 })
