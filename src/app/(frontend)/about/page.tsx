@@ -26,7 +26,7 @@ export default async function AboutPage() {
     <>
       <Container
         size="default"
-        className="grid gap-12 pt-12 sm:pt-20 md:grid-cols-[1fr_1fr] md:gap-16"
+        className="grid gap-12 pt-8 sm:pt-14 md:grid-cols-[1fr_1fr] md:items-center md:gap-16"
       >
         <div>
           <SectionHeading
@@ -46,7 +46,7 @@ export default async function AboutPage() {
             )}
           </div>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-linen/40 md:mt-10">
+        <div className="relative aspect-[4/5] overflow-hidden bg-linen/40 md:aspect-auto md:h-[min(75svh,680px)]">
           <MediaImage
             media={asMedia(t.aboutImage)}
             fill

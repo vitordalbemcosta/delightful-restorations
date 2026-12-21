@@ -24,7 +24,7 @@ export default async function PortfolioPage() {
   const [projects, s] = await Promise.all([getProjects(), getSiteSettings()])
   const [lead, ...rest] = projects
   return (
-    <Container size="wide" className="pt-12 sm:pt-20">
+    <Container size="wide" className="pt-8 sm:pt-14">
       <SectionHeading
         as="h1"
         eyebrow="Portfolio"

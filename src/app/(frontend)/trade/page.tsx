@@ -29,7 +29,7 @@ export default async function TradePage() {
   const audiences = (t.tradeAudiences ?? []).map((a) => a.label).filter(Boolean)
   return (
     <>
-      <Container size="wide" className="pt-12 sm:pt-20">
+      <Container size="wide" className="pt-8 sm:pt-14">
         <SectionHeading as="h1" eyebrow="Trade" title={t.tradeHeading} intro={t.tradeIntro} />
         {audiences.length > 0 && (
           <ul className="mt-12 flex flex-wrap gap-2" aria-label="Who I work with">

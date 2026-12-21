@@ -43,7 +43,7 @@ export default async function RestorationPage() {
     <>
       <Container
         size="wide"
-        className="grid gap-10 pt-12 sm:pt-20 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16"
+        className="grid gap-10 pt-8 sm:pt-14 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16"
       >
         <SectionHeading
           as="h1"
@@ -51,7 +51,7 @@ export default async function RestorationPage() {
           title={t.restorationHeading}
           intro={t.restorationIntro}
         />
-        <div className="relative aspect-[4/3] overflow-hidden bg-linen/40">
+        <div className="relative aspect-[4/3] overflow-hidden bg-linen/40 lg:aspect-auto lg:h-[min(70svh,600px)]">
           <MediaImage
             media={asMedia(t.restorationImage)}
             fill

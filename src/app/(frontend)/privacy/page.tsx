@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PrivacyPage() {
   const [t, s] = await Promise.all([getPageText(), getSiteSettings()])
   return (
-    <Container size="narrow" className="pt-12 sm:pt-20">
+    <Container size="narrow" className="pt-8 sm:pt-14">
       <h1 className="mb-10 text-5xl">Privacy</h1>
       {hasRichText(t.privacyBody) ? (
         <RichText data={t.privacyBody} />

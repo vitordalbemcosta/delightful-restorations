@@ -23,7 +23,7 @@ export default async function QuotePage() {
   return (
     <Container
       size="default"
-      className="grid gap-12 pt-12 sm:pt-20 lg:grid-cols-[2fr_3fr] lg:gap-16"
+      className="grid gap-12 pt-8 sm:pt-14 lg:grid-cols-[2fr_3fr] lg:gap-16"
     >
       <div>
         <SectionHeading

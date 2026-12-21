@@ -30,7 +30,7 @@ export default async function AvailablePiecesPage() {
     node: <PieceCard piece={p} priority={i < 3} />,
   }))
   return (
-    <Container size="wide" className="pt-12 sm:pt-20">
+    <Container size="wide" className="pt-8 sm:pt-14">
       <SectionHeading
         as="h1"
         eyebrow="Available pieces"
