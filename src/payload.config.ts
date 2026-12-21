@@ -92,6 +92,9 @@ export default buildConfig({
     vercelBlobStorage({
       enabled: Boolean(blobToken),
       token: blobToken,
+      // Keep the database schema the same with or without a token, so migrations
+      // made locally include the storage "prefix" column that production needs.
+      alwaysInsertFields: true,
       addRandomSuffix: true,
       // Admin uploads go straight from the browser to Blob storage, avoiding
       // Vercel's 4.5 MB request limit for large phone photos.
