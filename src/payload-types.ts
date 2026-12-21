@@ -197,6 +197,8 @@ export interface QuoteRequest {
  */
 export interface QuotePhoto {
   id: number;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -376,6 +378,8 @@ export interface Media {
    * Ticked for sample photos created by the demo content. Safe to delete.
    */
   isPlaceholder?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -742,6 +746,8 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
  * via the `definition` "quote-photos_select".
  */
 export interface QuotePhotosSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -878,6 +884,8 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   blurDataURL?: T;
   isPlaceholder?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
