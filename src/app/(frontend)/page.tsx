@@ -77,11 +77,9 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{home.heroText}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/request-a-quote" track={EVENTS.quoteClick}>
+              <Button href="/available-pieces">{home.heroSecondaryLabel}</Button>
+              <Button href="/request-a-quote" variant="secondary" track={EVENTS.quoteClick}>
                 {home.heroPrimaryLabel}
-              </Button>
-              <Button href="/available-pieces" variant="secondary">
-                {home.heroSecondaryLabel}
               </Button>
             </div>
           </div>
@@ -95,6 +93,42 @@ export default async function HomePage() {
               placeholderLabel="Hero photo — add your best finished piece"
             />
           </div>
+        </Container>
+      </section>
+
+      {/* AVAILABLE NOW — selling in-stock pieces is the site's first priority */}
+      <section className="mt-24 sm:mt-36" aria-labelledby="available-heading">
+        <Container size="wide">
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Available now"
+              title="Restored & ready for a new home"
+              id="available-heading"
+            />
+            <Link
+              href="/available-pieces"
+              className="hidden shrink-0 underline decoration-charcoal/30 underline-offset-[6px] hover:decoration-walnut sm:inline"
+            >
+              All pieces
+            </Link>
+          </div>
+          {showcase.length > 0 ? (
+            <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {showcase.map((p, i) => (
+                <div key={p.id} className={i >= 3 ? 'hidden sm:block' : undefined}>
+                  <PieceCard piece={p} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="max-w-xl text-lg text-muted">
+              Everything has found a home for now. New pieces are on the way —{' '}
+              <Link href="/portfolio" className="underline underline-offset-4">
+                see past work
+              </Link>{' '}
+              in the meantime.
+            </p>
+          )}
         </Container>
       </section>
 
@@ -127,19 +161,19 @@ export default async function HomePage() {
           <div className="grid gap-px border-y border-rule bg-rule sm:grid-cols-2">
             {[
               {
+                h: home.shopHeading,
+                t: home.shopText,
+                img: asMedia(home.shopImage),
+                href: '/available-pieces',
+                cta: 'Available Pieces',
+              },
+              {
                 h: home.restoreHeading,
                 t: home.restoreText,
                 img: asMedia(home.restoreImage),
                 href: '/request-a-quote',
                 cta: 'Request a Quote',
                 track: EVENTS.quoteClick,
-              },
-              {
-                h: home.shopHeading,
-                t: home.shopText,
-                img: asMedia(home.shopImage),
-                href: '/available-pieces',
-                cta: 'Available Pieces',
               },
             ].map((p) => (
               <div key={p.href} className="flex flex-col bg-ivory">
@@ -199,42 +233,6 @@ export default async function HomePage() {
           </Container>
         </section>
       )}
-
-      {/* AVAILABLE NOW */}
-      <section className="mt-24 sm:mt-36" aria-labelledby="available-heading">
-        <Container size="wide">
-          <div className="mb-10 flex items-end justify-between gap-6">
-            <SectionHeading
-              eyebrow="Available now"
-              title="Restored & ready for a new home"
-              id="available-heading"
-            />
-            <Link
-              href="/available-pieces"
-              className="hidden shrink-0 underline decoration-charcoal/30 underline-offset-[6px] hover:decoration-walnut sm:inline"
-            >
-              All pieces
-            </Link>
-          </div>
-          {showcase.length > 0 ? (
-            <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {showcase.map((p, i) => (
-                <div key={p.id} className={i >= 3 ? 'hidden sm:block' : undefined}>
-                  <PieceCard piece={p} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="max-w-xl text-lg text-muted">
-              Everything has found a home for now. New pieces are on the way —{' '}
-              <Link href="/portfolio" className="underline underline-offset-4">
-                see past work
-              </Link>{' '}
-              in the meantime.
-            </p>
-          )}
-        </Container>
-      </section>
 
       {/* PROCESS */}
       <section className="mt-24 sm:mt-36" aria-labelledby="process-heading">

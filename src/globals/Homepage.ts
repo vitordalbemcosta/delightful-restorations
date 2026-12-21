@@ -5,7 +5,7 @@ import { revalidateEverything } from '../hooks/revalidate'
 export const HOMEPAGE_DEFAULTS = {
   heroHeadline: 'Old pieces, beautifully reimagined.',
   heroText:
-    'Furniture restoration, refinishing and one-of-a-kind vintage pieces in Saint Paul, Minnesota.',
+    'One-of-a-kind restored vintage furniture, plus restoration and refinishing for your own pieces, in Saint Paul, Minnesota.',
   heroPrimaryLabel: 'Restore Your Furniture',
   heroSecondaryLabel: 'Shop Available Pieces',
   restoreHeading: 'Have a piece to restore?',
@@ -78,14 +78,14 @@ export const Homepage: GlobalConfig = {
               fields: [
                 {
                   name: 'heroPrimaryLabel',
-                  label: 'Main button text',
+                  label: 'Restoration button text',
                   type: 'text',
                   defaultValue: HOMEPAGE_DEFAULTS.heroPrimaryLabel,
                   admin: { width: '50%' },
                 },
                 {
                   name: 'heroSecondaryLabel',
-                  label: 'Second button text',
+                  label: 'Shop button text (shown first)',
                   type: 'text',
                   defaultValue: HOMEPAGE_DEFAULTS.heroSecondaryLabel,
                   admin: { width: '50%' },
