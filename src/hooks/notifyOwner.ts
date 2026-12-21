@@ -13,13 +13,17 @@ function esc(s: unknown): string {
 
 /**
  * Emails the owner when a new form submission arrives — but only if email is
- * configured (RESEND_API_KEY + NOTIFY_EMAIL). Submissions are always saved first,
+ * configured (RESEND_API_KEY + NOTIFY_EMAIL, comma-separated for several people). Submissions are always saved first,
  * and an email failure never breaks the form.
  */
 export const notifyOwner: CollectionAfterChangeHook = async ({ doc, operation, req }) => {
   if (operation !== 'create') return doc
-  const to = process.env.NOTIFY_EMAIL
-  if (!to || !process.env.RESEND_API_KEY) return doc
+  // NOTIFY_EMAIL may hold several addresses separated by commas.
+  const to = (process.env.NOTIFY_EMAIL || '')
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean)
+  if (!to.length || !process.env.RESEND_API_KEY) return doc
 
   const adminUrl = `${(process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')}/admin/collections/quote-requests/${doc.id}`
   const rows: [string, unknown][] = [

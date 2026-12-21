@@ -61,7 +61,7 @@ Photos uploaded in the admin go straight from the browser to Blob, so large phon
 | `RESEND_API_KEY` | optional | From [resend.com](https://resend.com) → API Keys |
 | `EMAIL_FROM` | optional | e.g. `website@yourdomain.com` (a domain verified in Resend) |
 | `EMAIL_FROM_NAME` | optional | e.g. your business name |
-| `NOTIFY_EMAIL` | optional | The owner's inbox for new quote requests |
+| `NOTIFY_EMAIL` | optional | Who gets new quote request alerts. Separate several addresses with commas |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional | `G-XXXXXXX` from Google Analytics 4 |
 | `NEXT_PUBLIC_VERCEL_ANALYTICS` | optional | `1`, after enabling Web Analytics in the Vercel dashboard |
 
