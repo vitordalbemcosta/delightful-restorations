@@ -66,9 +66,9 @@ export default async function HomePage() {
       <section className="pt-8 sm:pt-14">
         <Container
           size="wide"
-          className="grid items-end gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
+          className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
         >
-          <div className="lg:pb-10">
+          <div className="lg:py-6">
             <p className="eyebrow mb-5">
               {s.city}, {s.state} · Furniture restoration
             </p>
@@ -85,7 +85,7 @@ export default async function HomePage() {
               </Button>
             </div>
           </div>
-          <div className="relative aspect-[5/4] overflow-hidden bg-linen/40 sm:aspect-[4/3] lg:aspect-[5/6]">
+          <div className="relative aspect-[5/4] overflow-hidden bg-linen/40 sm:aspect-[4/3] lg:aspect-auto lg:h-[min(78svh,720px)]">
             <MediaImage
               media={heroImage}
               fill
