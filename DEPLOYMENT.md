@@ -116,6 +116,18 @@ ADMIN_EMAIL=owner@example.com ADMIN_PASSWORD='a-long-new-password' pnpm create:a
 5. Update **`NEXT_PUBLIC_SITE_URL`** in Vercel to `https://www.yourdomain.com` and **redeploy**.
 6. In the admin, set **Business info → Website address** to the same URL.
 
+### GoDaddy (delightfulrestorationsmn.com)
+
+The domain is registered at GoDaddy. In **GoDaddy → Domain → delightfulrestorationsmn.com → DNS → DNS Records**:
+
+1. If GoDaddy's own website builder or **Forwarding** is turned on for this domain, turn it off first. It overrides the records below.
+2. Edit the existing **A** record with Name `@` so it points to the IP Vercel shows (usually `76.76.21.21`). Delete any other `@` A records, such as GoDaddy's "Parked" one.
+3. Edit the **CNAME** with Name `www` so it points to the value Vercel shows (usually `cname.vercel-dns.com`).
+4. Leave the MX, TXT and NS records alone.
+5. Back in Vercel, wait for both domains to show **Valid Configuration**.
+
+Recommended primary address: **https://www.delightfulrestorationsmn.com**, with the bare domain redirecting to it. The committed QR code already points there.
+
 ## 8. HTTPS
 
 Automatic. Vercel issues and renews free TLS certificates for every domain once DNS is valid. Nothing to configure.
