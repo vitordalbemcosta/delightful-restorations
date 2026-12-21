@@ -1,139 +1,78 @@
-# Furniture restoration studio: website + CMS
+# Delightful Restorations: website + CMS
 
-The website and content management system for a small furniture restoration and refinishing studio in Saint Paul, Minnesota, serving the Twin Cities. The owner restores vintage furniture to resell and takes restoration work from homeowners, vintage shops, dealers and designers.
+Website and admin for a furniture restoration and refinishing studio in Saint Paul, MN. It's her portfolio, inventory and quote-request funnel, and the link behind Facebook Marketplace, Instagram, Google Business Profile and QR codes.
 
-The site is her portfolio, her inventory, her quote-request funnel and her professional presence. It's also where Facebook Marketplace, Instagram, Google Business Profile and QR codes point.
+The brand name ("Delightful Restorations", not final), contact details, links and SEO text are all editable in the admin. The code fallback is `BRAND_NAME` in `src/config/defaults.ts`.
 
-**Working brand name:** "Delightful Restorations". It's not final, and the name, contact details, domain, social links, service areas and SEO defaults are all editable in the admin (Business info / Google & sharing). The fallback lives in one constant, `src/config/defaults.ts → BRAND_NAME`.
+**Live site:** https://www.delightfulrestorationsmn.com · **Admin:** `/admin`
 
-| Doc | What's in it |
+## Docs
+
+| Doc | For |
 |---|---|
-| [ADMIN_GUIDE.md](ADMIN_GUIDE.md) | For the owner: adding pieces, marking sold, projects, homepage, quote requests, business info, Facebook links |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub → Vercel → Neon → Blob → domain, migrations, backups, QR codes, free-tier notes |
-| [LOCAL_SEO_SETUP.md](LOCAL_SEO_SETUP.md) | Google Business Profile, Search Console, sitemap and reviews |
-| [DESIGN_RESEARCH.md](DESIGN_RESEARCH.md) | Competitor research and the design decisions that followed |
-| [BRAND_IDEAS.md](BRAND_IDEAS.md) | About 20 name ideas plus a preliminary sanity check (not legal clearance) |
+| [ADMIN_GUIDE.md](ADMIN_GUIDE.md) | The owner: adding pieces and photos, marking sold, projects, quote requests, business info |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Vercel, Neon, Blob, domain, email, backups, costs |
+| [LOCAL_SEO_SETUP.md](LOCAL_SEO_SETUP.md) | Google Business Profile, Search Console, reviews |
+| [DESIGN_RESEARCH.md](DESIGN_RESEARCH.md) | Research and design decisions |
+| [BRAND_IDEAS.md](BRAND_IDEAS.md) | Name ideas and a preliminary check |
 
 ## Stack
 
-- **Next.js 16** (App Router, React Server Components, ISR) with **React 19** and **TypeScript** (strict)
-- **Payload CMS 3.97**, self-hosted inside the same Next.js app at `/admin`
-- **PostgreSQL** via `@payloadcms/db-postgres` (Neon in production)
-- **Vercel Blob** via `@payloadcms/storage-vercel-blob` (local disk in development)
-- **Tailwind CSS 4**, `next/font` (Instrument Serif + Inter), `next/image`
-- Optional: **Resend** for email notifications, **GA4** or **Vercel Web Analytics**
-- Tests: **Vitest** (unit) and **Playwright** (end-to-end, mobile + desktop)
+Next.js 16 (App Router), React 19, TypeScript, Payload CMS 3 (inside the same app), PostgreSQL (Neon), Vercel Blob for images, Tailwind CSS 4. Optional: Resend for email alerts, Vercel Analytics or GA4. Tests: Vitest and Playwright.
 
-There's no e-commerce, no cart, no customer accounts: just "see the work → trust it → get in touch".
+## Run it locally
 
-## Local setup
-
-Requirements: Node 22.23+ (or 24.22+), pnpm 10, and PostgreSQL 16+ (local, Docker or a free Neon branch).
+Needs Node 22+, pnpm 10 and PostgreSQL 16+.
 
 ```bash
 pnpm install
-cp .env.example .env            # then edit DATABASE_URL and PAYLOAD_SECRET
-createdb studio                 # if using a local Postgres
-pnpm dev                        # http://localhost:3000 (site) and /admin (CMS)
+cp .env.example .env     # set DATABASE_URL and PAYLOAD_SECRET
+pnpm dev                 # http://localhost:3000, admin at /admin
+pnpm seed                # optional: labelled demo content (pnpm seed:clear removes it)
 ```
 
-On first visit to `/admin` you'll be asked to create the first admin user. To load clearly-labelled demo content:
-
-```bash
-SEED_SHOW_SERVICES=1 pnpm seed  # example pieces, projects, services and placeholder photos
-pnpm seed:clear                 # remove all of it
-```
+The first visit to `/admin` asks you to create an admin user.
 
 ## Commands
 
-| Command | What it does |
+| Command | Does |
 |---|---|
-| `pnpm dev` | Dev server (site + admin) |
+| `pnpm dev` | Dev server |
 | `pnpm build` / `pnpm start` | Production build / serve |
-| `pnpm vercel-build` | `pnpm migrate && pnpm build` (used by Vercel automatically) |
-| `pnpm lint` | ESLint (Next core-web-vitals + TypeScript rules) |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm format` | Prettier |
-| `pnpm test:int` | Unit tests (validation, JSON-LD, Marketplace helper, slugs) |
-| `pnpm test:e2e` | Playwright smoke tests (needs a running DB, ideally seeded) |
-| `pnpm check` | lint + typecheck + unit tests |
-| `pnpm seed` / `pnpm seed:clear` | Add / remove demo content |
-| `pnpm generate:qr` | QR code (SVG + PNG) for the site URL → `public/marketing/` |
-| `pnpm migrate` / `pnpm migrate:create <name>` | Apply / create database migrations |
-| `pnpm generate:types` / `pnpm generate:importmap` | Regenerate Payload types / admin import map after config changes |
-| `pnpm create:admin` | Create or reset an admin from the CLI (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) |
+| `pnpm check` | Lint, typecheck and unit tests |
+| `pnpm test:e2e` | Playwright tests (needs a seeded DB; `E2E_CHROME_PATH` to use local Chrome) |
+| `pnpm migrate` / `pnpm migrate:create <name>` | Apply / create DB migrations |
+| `pnpm generate:types` / `pnpm generate:importmap` | Regenerate after config changes |
+| `pnpm generate:qr` | QR code for the site → `public/marketing/` |
+| `pnpm create:admin` | Create or reset an admin (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) |
 
-If Playwright's bundled browser isn't installed, point it at a local Chrome: `E2E_CHROME_PATH=/usr/bin/google-chrome pnpm test:e2e`.
+Vercel runs `pnpm vercel-build`, which migrates and then builds.
 
-## Project structure
+## Environment
+
+See [.env.example](.env.example). Required: `DATABASE_URL`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`, plus `BLOB_READ_WRITE_TOKEN` in production. Email and analytics variables are optional.
+
+## Where things live
 
 ```
-src/
-  app/
-    (frontend)/                 Public website (its own root layout)
-      page.tsx                  Home
-      available-pieces/         Inventory + [slug] piece pages
-      portfolio/                Before & after projects + [slug]
-      restoration/ trade/ about/ request-a-quote/ contact/ privacy/
-      actions.ts                Server action for all forms (validation, rate limit, storage)
-      [...notFound]/            Catch-all → styled 404
-      globals.css               Tailwind theme (palette, type, before/after slider styles)
-    (payload)/                  Payload admin + REST API (generated, don't edit)
-    sitemap.ts robots.ts icon.tsx apple-icon.tsx
-  collections/                  Pieces, Projects, Services, QuoteRequests, QuotePhotos (private),
-                                Testimonials, Media, Users
-  globals/                      SiteSettings ("Business info"), SeoSettings ("Google & sharing"),
-                                Homepage, PageText. Default copy lives here.
-  components/                   Container, Header, MobileNav, Footer, Button, SectionHeading,
-                                PieceCard, ProjectCard, BeforeAfter, Gallery, QuoteForm,
-                                StatusBadge, RichText, MediaImage, JsonLd, Breadcrumbs, Analytics…
-    admin/                      Admin-only UI: dashboard Welcome, Marketplace listing helper
-  lib/
-    data.ts                     All CMS reads (cached, with safe fallbacks)
-    seo.ts                      Metadata builder (titles, canonical, OG/Twitter)
-    jsonld.ts                   LocalBusiness / WebSite / Product / BreadcrumbList builders
-    inquiry.ts                  Pure form validation + bot checks (unit-tested)
-    marketplace.ts              Builds Marketplace listing text from a piece
-    analytics.ts                Optional event tracking
-  fields/ access/ hooks/        Shared field configs, access rules, revalidation + email hooks
-  config/                       BRAND_NAME default, furniture types
-  migrations/                   Production database migrations
-  seed/                         Demo content + labelled placeholder image generator
-scripts/                        generate-qr.ts, create-admin.ts
-tests/                          int/ (Vitest), e2e/ (Playwright)
+src/app/(frontend)/   Public pages and the form server action (actions.ts)
+src/collections/      Pieces, Projects, Services, QuoteRequests, QuotePhotos (private), Testimonials, Media, Users
+src/globals/          Business info, Google & sharing, Homepage, Page text
+src/components/       UI, plus admin/ (dashboard, Marketplace helper)
+src/lib/              Data access, SEO, JSON-LD, form validation, Marketplace text
+src/migrations/       Database migrations
+src/seed/             Demo content
+scripts/ tests/       QR + admin scripts, Vitest + Playwright
 ```
 
-## Environment variables
+## Ground rules built in
 
-All documented in [.env.example](.env.example). In short:
+- Nothing is invented. Address, phone, hours, reviews and services show only when entered and switched on in the admin. The street address is hidden unless enabled.
+- Pieces and projects use drafts. Testimonials need both permission and "show on website".
+- Customer quote photos are private and never appear on the site.
+- Forms have a honeypot, a fill-time check, rate limiting (5 an hour per visitor), validation and upload limits. Every submission is saved, and email is best-effort.
+- `/admin`, `/api` and preview deployments are kept out of search engines. Demo content is `noindex`.
 
-| Variable | Needed |
-|---|---|
-| `DATABASE_URL` | always |
-| `PAYLOAD_SECRET` | always (`openssl rand -hex 32`) |
-| `NEXT_PUBLIC_SITE_URL` | always (canonical URLs, sitemap, QR) |
-| `BLOB_READ_WRITE_TOKEN` | production (Vercel Blob) |
-| `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `NOTIFY_EMAIL` | optional email notifications |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_VERCEL_ANALYTICS` | optional analytics |
+## Making changes
 
-## How things work
-
-- **Content rules.** Pieces and projects use drafts, so only published items are public. Services only show when the owner ticks "I offer this". Testimonials only show when both "permission confirmed" and "show on website" are ticked. Demo content is `noindex`, left out of the sitemap and never emits Product structured data.
-- **Sold pieces** stay live and are marked SOLD. The CTA becomes "Interested in something similar?" and leads to the quote form.
-- **Caching.** Pages are statically generated with ISR (1 hour), and saving in the admin revalidates the affected pages immediately via Payload hooks.
-- **Images.** Payload generates thumbnail, card, medium, large and OG sizes (WebP), and originals are capped at 2400px. `next/image` serves AVIF/WebP with responsive `sizes` and blur placeholders created at upload time.
-- **Forms.** One server action handles quote, trade, piece and contact inquiries. Protection: honeypot, a minimum fill time, an in-memory limit plus a durable per-IP-hash limit of 5 an hour, field validation and sanitising, up to 5 photos that are shrunk in the browser (fits Vercel's 4.5 MB request limit, strips EXIF), and server-side type and size checks. Submissions are always stored, and email is best-effort.
-- **SEO.** Per-page titles and descriptions (overridable per item in the CMS), canonical URLs, Open Graph and Twitter cards, semantic headings, breadcrumbs, `sitemap.xml`, `robots.txt` (admin/api blocked, previews fully blocked), and JSON-LD: LocalBusiness (with OfferCatalog of confirmed services, areaServed and sameAs, and only real data), WebSite, BreadcrumbList, and Product for priced pieces. There are no fake ratings, reviews, hours or coordinates.
-- **Accessibility.** Skip link, visible focus rings, labelled form fields with inline errors and `aria-invalid`, live regions for status, a keyboard- and screen-reader-operable before/after slider (native range input plus Before/Compare/After buttons), reduced-motion support, and AA contrast (a darker olive is used for small text).
-
-## Development workflow
-
-1. Branch from `main`.
-2. When you change collections or globals: `pnpm generate:types`, then `pnpm generate:importmap` if admin components changed, then `pnpm migrate:create <name>`.
-3. `pnpm check`, then `pnpm test:e2e` against a seeded local DB.
-4. Open a PR. Vercel creates a preview deployment, which is not indexed.
-5. Merge to `main` and production deploys, running migrations first.
-
-## Verified
-
-As of the initial build: lint ✓, typecheck ✓, 10 unit tests ✓, 38 Playwright tests ✓ (mobile 390px and desktop 1440px), production build ✓, and migrations apply cleanly to an empty database ✓. Lighthouse (mobile, local production build): Performance 97–100, Accessibility 96–100, Best Practices 96, SEO 100. Demo pages score lower on SEO on purpose because they're `noindex`.
+Branch from `main`. After changing collections or globals, run `pnpm generate:types` and `pnpm migrate:create <name>`. Run `pnpm check`, open a PR (Vercel builds a preview), then merge to deploy.

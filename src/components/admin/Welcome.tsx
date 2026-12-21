@@ -30,7 +30,7 @@ export function Welcome() {
       <h2 style={{ marginBottom: 4 }}>Welcome back</h2>
       <p style={{ marginTop: 0, opacity: 0.75 }}>
         What would you like to do? Pieces and projects go live only when you press{' '}
-        <strong>Publish</strong>. A step-by-step guide is in ADMIN_GUIDE.md.
+        <strong>Publish changes</strong>. Everything else goes live when you press <strong>Save</strong>.
       </p>
       <div
         style={{
