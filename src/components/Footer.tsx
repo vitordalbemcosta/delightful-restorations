@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getSiteSettings } from '../lib/data'
 import { EVENTS } from '../lib/analytics'
 import { telHref } from '../lib/format'
+import { DresserIcon } from './DresserIcon'
 import { Container } from './Container'
 import { NAV_LINKS } from './nav'
 import { TrackedLink } from './TrackedLink'
@@ -25,7 +26,10 @@ export async function Footer() {
     <footer className="mt-24 bg-charcoal text-ivory sm:mt-32">
       <Container size="wide" className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-3xl">{s.businessName}</p>
+          <p className="flex items-center gap-3 font-serif text-3xl">
+            <DresserIcon className="h-8 w-auto shrink-0" />
+            {s.businessName}
+          </p>
           {s.footerCopy && (
             <p className="mt-4 max-w-sm leading-relaxed text-ivory/75">{s.footerCopy}</p>
           )}

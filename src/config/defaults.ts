@@ -15,6 +15,8 @@ export const DEFAULTS = {
   stateAbbr: 'MN',
   region: 'the Twin Cities',
   country: 'US',
+  ownerName: 'Kathy Elli',
+  phone: '(612) 812-8133',
 } as const
 
 /** Canonical site URL. CMS value wins, then env, then localhost for development. */

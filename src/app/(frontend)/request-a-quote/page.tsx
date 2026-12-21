@@ -5,6 +5,7 @@ import { QuoteForm } from '@/components/QuoteForm'
 import { SectionHeading } from '@/components/SectionHeading'
 import { getPageText, getServices, getSiteSettings } from '@/lib/data'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
+import { telHref } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -45,6 +46,16 @@ export default async function QuotePage() {
             <li>
               <strong className="font-medium text-charcoal">Reply time:</strong> usually{' '}
               {s.responseTime}.
+            </li>
+          )}
+          {s.phone && (
+            <li>
+              <strong className="font-medium text-charcoal">Prefer to talk?</strong> Call{' '}
+              {s.ownerName ? `${s.ownerName.split(' ')[0]} ` : ''}at{' '}
+              <a href={telHref(s.phone)} className="text-charcoal underline underline-offset-4">
+                {s.phone}
+              </a>
+              .
             </li>
           )}
           <li>

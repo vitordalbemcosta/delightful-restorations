@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 805 805">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="785" height="684">
+      <rect x="0" y="0" width="785" height="684" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+        
+        <path d="M90 108H700"/>
+        <rect x="102" y="140" width="588" height="126"/>
+        <rect x="102" y="294" width="588" height="122"/>
+        <rect x="102" y="446" width="588" height="122"/>
+        
+        <g id="h"><path d="M-40 -6c0 18 14 26 40 26s40-8 40-26"/></g>
+        <use href="#h" x="230" y="192"/><use href="#h" x="562" y="192"/>
+        <use href="#h" x="230" y="344"/><use href="#h" x="562" y="344"/>
+        <use href="#h" x="230" y="496"/><use href="#h" x="562" y="496"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#m)" fill="#1f1d1a">
+    <rect x="28" y="34" width="730" height="44" rx="22"/>
+    <path d="M62 76H724V92H710V586H76V92H62Z"/>
+    <path d="M78 588H708C730 588 746 600 746 620V658H708C690 658 680 626 640 624C560 620 470 640 393 640C316 640 226 620 146 624C106 626 96 658 78 658H40V620C40 600 56 588 78 588Z"/>
+  </g>
+</svg>

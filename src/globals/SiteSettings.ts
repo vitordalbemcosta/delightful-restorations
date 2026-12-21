@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, isLoggedIn } from '../access'
-import { BRAND_NAME } from '../config/defaults'
+import { BRAND_NAME, DEFAULTS } from '../config/defaults'
 import { optionalUrl } from '../fields/validators'
 import { revalidateEverything } from '../hooks/revalidate'
 
@@ -83,6 +83,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'ownerName',
               label: 'Your name (optional)',
               type: 'text',
+              defaultValue: DEFAULTS.ownerName,
               admin: { description: 'Shown on the About page only if filled in.' },
             },
           ],
@@ -95,6 +96,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'phone',
               label: 'Public phone',
               type: 'text',
+              defaultValue: DEFAULTS.phone,
               admin: { description: 'Leave empty to hide. e.g. (651) 555-0123' },
             },
             {

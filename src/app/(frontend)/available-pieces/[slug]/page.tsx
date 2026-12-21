@@ -14,7 +14,7 @@ import { TrackedLink } from '@/components/TrackedLink'
 import { furnitureTypeLabel } from '@/config/furniture'
 import { EVENTS } from '@/lib/analytics'
 import { asMedia, asMediaList, getPiece, getPieces, getSiteSettings } from '@/lib/data'
-import { formatDate, formatDimensions, formatPrice } from '@/lib/format'
+import { formatDate, formatDimensions, formatPrice, telHref } from '@/lib/format'
 import { breadcrumbJsonLd, productJsonLd } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
 
@@ -129,6 +129,17 @@ export default async function PiecePage({ params }: Params) {
                     >
                       View Marketplace Listing <span aria-hidden="true">↗</span>
                     </TrackedLink>
+                  )}
+                  {s.phone && (
+                    <p className="mt-1 text-[0.95rem] text-muted">
+                      Questions? Call{' '}
+                      <a
+                        href={telHref(s.phone)}
+                        className="text-charcoal underline underline-offset-4"
+                      >
+                        {s.phone}
+                      </a>
+                    </p>
                   )}
                 </>
               )}

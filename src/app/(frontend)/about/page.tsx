@@ -7,6 +7,7 @@ import { RichText, hasRichText } from '@/components/RichText'
 import { SectionHeading } from '@/components/SectionHeading'
 import { asMedia, getPageText, getSiteSettings } from '@/lib/data'
 import { breadcrumbJsonLd } from '@/lib/jsonld'
+import { telHref } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -45,6 +46,15 @@ export default async function AboutPage() {
               </p>
             )}
           </div>
+          {s.phone && (
+            <p className="mt-8 text-[0.95rem] text-muted">
+              Reach {s.ownerName ? s.ownerName.split(' ')[0] : 'me'} at{' '}
+              <a href={telHref(s.phone)} className="text-charcoal underline underline-offset-4">
+                {s.phone}
+              </a>
+              .
+            </p>
+          )}
         </div>
         <div className="relative aspect-[4/5] overflow-hidden bg-linen/40 md:aspect-auto md:h-[min(75svh,680px)]">
           <MediaImage
